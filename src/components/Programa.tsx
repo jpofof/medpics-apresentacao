@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { programas } from '../conteudo/programa'
 
 function Programa() {
@@ -24,13 +23,7 @@ function Programa() {
 
               <div className="relative px-6 pb-7 pt-24">
                 <p className="mb-3 text-corpo font-bold leading-snug text-fundo">{programa.titulo}</p>
-                <p className="mb-5 text-corpo font-normal text-fundo">{programa.descricao}</p>
-                <Link
-                  to="/programa-terapeutico"
-                  className="inline-flex min-h-14 items-center rounded-full bg-fundo px-6 text-botao font-semibold text-escuro transition-colors duration-300 hover:bg-bege focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fundo"
-                >
-                  Saiba mais
-                </Link>
+                <p className="text-corpo font-normal text-fundo">{programa.descricao}</p>
               </div>
             </article>
           ))}
