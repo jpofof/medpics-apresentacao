@@ -26,3 +26,8 @@ dist-ssr
 # Variáveis de ambiente (podem ter segredos)
 .env
 .env.*
+
+# Arquivos de apoio que ficam só na máquina local (não vão para o GitHub)
+docs/
+CLAUDE.md
+.claude/
