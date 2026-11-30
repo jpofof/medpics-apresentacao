@@ -4,10 +4,10 @@ import logo from '../assets/medpics-logo.png'
 
 // Itens do menu: "para" é o endereço (página própria ou seção da página inicial)
 const links = [
-  { texto: 'Cannabis Medicinal', para: '/cannabis-medicinal' },
+  { texto: 'Cannabis Medicinal', para: '/#cannabis-medicinal' },
   { texto: 'Para Quem É', para: '/#para-quem-e' },
   { texto: 'Como Funciona', para: '/#como-funciona' },
-  { texto: 'Programa', para: '/programa-terapeutico' },
+  { texto: 'Programa', para: '/#programa' },
   { texto: 'Depoimentos', para: '/#depoimentos' },
 ]
 

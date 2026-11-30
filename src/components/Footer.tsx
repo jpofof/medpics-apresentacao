@@ -28,18 +28,13 @@ function Footer({ compacto = false }: FooterProps) {
             <h5 className={tituloClasse}>CLÍNICA</h5>
             <ul className={listaClasse}>
               <li>
-                <Link to="/cannabis-medicinal" className={linkClasse}>
+                <Link to="/#cannabis-medicinal" className={linkClasse}>
                   Cannabis Medicinal
                 </Link>
               </li>
               <li>
-                <Link to="/programa-terapeutico" className={linkClasse}>
+                <Link to="/#programa" className={linkClasse}>
                   Programa
-                </Link>
-              </li>
-              <li>
-                <Link to="/praticas-integrativas" className={linkClasse}>
-                  Práticas Integrativas
                 </Link>
               </li>
               <li>

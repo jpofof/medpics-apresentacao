@@ -12,7 +12,7 @@ interface Condicao {
   icone: string
 }
 
-// Lista única de condições, usada na página inicial e em /cannabis-medicinal.
+// Lista única de condições, usada na página inicial.
 // Ordem: da mais para a menos frequente, segundo pesquisas.
 export const condicoes: Condicao[] = [
   { nome: 'Dor Crônica', icone: dorCronica },
