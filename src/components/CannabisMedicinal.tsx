@@ -1,9 +1,8 @@
-import { Link } from 'react-router-dom'
 import ListaDeCondicoes from './ListaDeCondicoes'
 
 function CannabisMedicinal() {
   return (
-    <section id="cannabis" className="scroll-mt-20 bg-bege py-16 md:py-24">
+    <section id="cannabis-medicinal" className="scroll-mt-20 bg-bege py-16 md:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[5fr_6fr] lg:items-start lg:gap-20">
         <div>
           <p className="mb-4 text-pequeno font-bold uppercase tracking-[0.2em] text-verde-cta">Cannabis Medicinal</p>
@@ -28,15 +27,7 @@ function CannabisMedicinal() {
 
         <div>
           <p className="mb-5 text-pequeno font-bold uppercase tracking-[0.2em] text-verde-cta">Condições acompanhadas</p>
-          <div className="mb-6">
-            <ListaDeCondicoes colunasGrandes={2} />
-          </div>
-          <Link
-            to="/cannabis-medicinal"
-            className="inline-flex min-h-14 items-center rounded-full border-2 border-verde-medio px-8 text-botao font-semibold text-escuro transition-colors duration-300 hover:border-verde-cta hover:bg-verde-cta hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-verde-cta active:bg-escuro"
-          >
-            Ver todas as condições
-          </Link>
+          <ListaDeCondicoes />
         </div>
       </div>
     </section>
