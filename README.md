@@ -25,7 +25,7 @@ Senha de todas: `medpics123`. As contas são criadas sozinhas quando o armazenam
 - Isso **não depende** de `VALIDACOES_ATIVAS`. O resto do sistema segue os documentos (regra das 24h, sobreposição, datas de férias, visibilidade de relatórios, bloqueio do último administrador, mensagens dos quadros) e passa por `VALIDACOES_ATIVAS`, que fica `true`.
 - Edição de usuário e de perfil, redefinição de senha e regras de agenda continuam seguindo `VALIDACOES_ATIVAS = true`.
 
-Para recomeçar do zero: apague os dados do site no navegador, ou aumente `VERSAO_DO_ESQUEMA` em `src/data/inicializacao.ts`. A sessão fica só na aba (fechou a aba, saiu).
+Para recomeçar do zero: apague os dados do site no navegador, ou aumente `VERSAO_DO_ESQUEMA` em `src/dados/inicializacao.ts`. A sessão fica só na aba (fechou a aba, saiu).
 
 ## Telas e menu lateral
 - Cada perfil tem uma tela inicial com dados reais: paciente (próxima consulta, indicadores, calendário, avisos, últimas consultas), profissional (indicadores, agenda de hoje, calendário, atalhos, aviso se não há disponibilidade) e administração (indicadores da clínica e cadastros pendentes). Profissional que também é administrador tem as seções "Meu painel" e "Administração".
@@ -34,7 +34,7 @@ Para recomeçar do zero: apague os dados do site no navegador, ou aumente `VERSA
 
 ## Disponibilidade e horários livres
 - `/profissional/disponibilidade`: lista dos blocos (dia da semana, início, término, status Ativa ou Inativa), nova disponibilidade e edição. Valida término maior que início e sobreposição no mesmo dia (mensagens do Quadro 11).
-- `horariosLivres(idProfissional)` em `src/data/agenda.ts` é a função única: divide cada bloco pela duração da consulta, descarta a sobra, tira horários já agendados e passados e os dias de férias/licença, até 30 dias à frente. Alterar a duração (pelo administrador) ou um bloco muda os horários na hora.
+- `horariosLivres(idProfissional)` em `src/dados/agenda.ts` é a função única: divide cada bloco pela duração da consulta, descarta a sobra, tira horários já agendados e passados e os dias de férias/licença, até 30 dias à frente. Alterar a duração (pelo administrador) ou um bloco muda os horários na hora.
 - Editar ou desativar um bloco com consultas marcadas mantém as consultas e mostra um aviso ao profissional.
 - Interpretação: blocos em Férias/Licença voltam a gerar horários nos dias depois do término do período (o documento diz que o status volta a Ativa nessa data).
 
@@ -59,12 +59,12 @@ Para recomeçar do zero: apague os dados do site no navegador, ou aumente `VERSA
 
 ## Relatórios
 - `/profissional/relatorios`: Consultas por período, Faltas e cancelamentos e Atendimentos por profissional, com filtros Período e Profissional, totais e tabela que vira cartões no celular (sem gráficos nem exportação). Sem resultado: "Nenhum registro encontrado para os filtros selecionados".
-- Visibilidade (só o cargo conta, ser administrador não muda): Terapeuta vê só os próprios; Médico e Dentista veem os próprios e os dos Terapeutas, nunca um do outro. O filtro de profissional lista só quem o usuário pode ver (`profissionaisVisiveis` em `src/data/relatorios.ts`).
+- Visibilidade (só o cargo conta, ser administrador não muda): Terapeuta vê só os próprios; Médico e Dentista veem os próprios e os dos Terapeutas, nunca um do outro. O filtro de profissional lista só quem o usuário pode ver (`profissionaisVisiveis` em `src/dados/relatorios.ts`).
 
 ## Redefinir senha e meu perfil
 - `/esqueci-senha` (link "Esqueci minha senha" no login): pede o e-mail e mostra "Se o e-mail estiver cadastrado, você receberá um link para redefinir a senha". Não há e-mail real: se a conta existe, o link aparece na tela como "e-mail simulado", válido por 15 minutos e de uso único.
 - `/redefinir-senha?codigo=...`: nova senha + confirmação. "As senhas não coincidem", "Senha redefinida com sucesso" e, com link vencido ou já usado, orientação para nova solicitação.
-- `/perfil` (todos os perfis): Nome, Telefone, E-mail, Endereço e Senha com confirmação. "E-mail já cadastrado" e "Alteração efetuada com sucesso". CPF, nascimento e cargo só aparecem para consulta. Código em `src/data/senha.ts`.
+- `/perfil` (todos os perfis): Nome, Telefone, E-mail, Endereço e Senha com confirmação. "E-mail já cadastrado" e "Alteração efetuada com sucesso". CPF, nascimento e cargo só aparecem para consulta. Código em `src/dados/senha.ts`.
 
 ## Cobertura dos Quadros (casos de uso)
 | Quadro | Status | Onde |
@@ -86,10 +86,10 @@ Para recomeçar do zero: apague os dados do site no navegador, ou aumente `VERSA
 
 ## Mapa de pastas
 - `src/App.tsx` — rotas. `/paciente`, `/primeiro-acesso`, `/profissional`, `/admin` e `/perfil` ficam dentro de `RotaProtegida`. Públicas: `/`, `/login`, `/cadastro/*`, `/esqueci-senha`, `/redefinir-senha`. Cadastros: `/cadastro`, `/cadastro/paciente|medico|dentista|terapeuta`. Admin cadastra paciente em `/admin/novo-paciente`.
-- `src/pages` — uma página por arquivo. `src/components` — peças reutilizáveis (layout do painel, campos, botões, navbar...).
-- `src/types.ts` — modelos do DER (Usuário, Paciente, Profissional, Terapeuta, Disponibilidade, Agendamento, Anamnese, Aviso).
-- `src/data` — funções de dados: `armazenamento` (localStorage), `datas`, `usuarios` (login, sessão, perfil, cadastros), `agenda` (disponibilidade, consultas, férias, atendimento), `admin`, `relatorios`, `senha` (redefinir senha e perfil), `anamnese` (catálogo fixo e gravação), `inicializacao` (contas de demonstração).
-- `src/config.ts` — `VALIDACOES_ATIVAS` (`true` = valem as regras dos documentos). Login e cadastro são livres e não dependem dele. As regras que alteram dados (cancelamentos automáticos, inativar) valem sempre.
+- `src/paginas` — uma página por arquivo. `src/componentes` — peças reutilizáveis (layout do painel, campos, botões, menu superior...).
+- `src/tipos.ts` — modelos do DER (Usuário, Paciente, Profissional, Terapeuta, Disponibilidade, Agendamento, Anamnese, Aviso).
+- `src/dados` — funções de dados: `armazenamento` (localStorage), `datas`, `usuarios` (login, sessão, perfil, cadastros), `agenda` (disponibilidade, consultas, férias, atendimento), `admin`, `relatorios`, `senha` (redefinir senha e perfil), `anamnese` (catálogo fixo e gravação), `inicializacao` (contas de demonstração).
+- `src/configuracao.ts` — `VALIDACOES_ATIVAS` (`true` = valem as regras dos documentos). Login e cadastro são livres e não dependem dele. As regras que alteram dados (cancelamentos automáticos, inativar) valem sempre.
 - `docs/` — documentos de regras, DER, casos de uso e lógica da estrutura (fonte da verdade).
 
 Aviso: as senhas ficam em texto puro no `localStorage` porque é um protótipo; num sistema real isso vai para o back-end com hash.

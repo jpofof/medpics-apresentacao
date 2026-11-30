@@ -1,6 +1,6 @@
-import integrativoSemanal from '../assets/landing/integrativo-semanal.webp'
-import praticasIntegrativas from '../assets/landing/praticas-integrativas.webp'
-import acompanhamentoSemana from '../assets/landing/acompanhamento-semana.webp'
+import integrativoSemanal from '../assets/pagina-inicial/integrativo-semanal.webp'
+import praticasIntegrativas from '../assets/pagina-inicial/praticas-integrativas.webp'
+import acompanhamentoSemana from '../assets/pagina-inicial/acompanhamento-semana.webp'
 
 interface ProgramaItem {
   imagem: string
