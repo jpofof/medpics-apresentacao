@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
-import { inicializarDados } from './data/inicializacao'
+import { inicializarDados } from './dados/inicializacao'
 
 // Cria as contas de demonstração se o armazenamento estiver vazio
 inicializarDados()
