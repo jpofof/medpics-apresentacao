@@ -38,7 +38,12 @@ html {
   scroll-behavior: smooth;
 }
 
+img {
+  max-width: 100%;
+}
+
 body {
+  overflow-x: hidden;
   background-color: var(--color-bege);
   color: var(--color-escuro);
   font-family: var(--font-sans);

@@ -29,7 +29,7 @@ function MenuSuperior() {
     <header className="sticky top-0 z-50 border-b-2 border-bege bg-fundo">
       <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between px-5 py-3 menu:flex-nowrap menu:px-6 menu:gap-3">
         <Link to="/" onClick={() => setMenuAberto(false)} className="rounded-lg focus-visible:outline-2 focus-visible:outline-verde-cta">
-          <img src={logo} alt="MedPics" className="max-h-[46px]" />
+          <img src={logo} alt="MedPics" className="h-[46px] w-auto max-w-[60vw] object-contain" />
         </Link>
 
         <button

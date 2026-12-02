@@ -43,7 +43,7 @@ function Introducao() {
           </div>
         </div>
 
-        <div className="relative h-[360px] overflow-hidden rounded-3xl md:h-[460px]">
+        <div className="relative h-[280px] overflow-hidden rounded-3xl sm:h-[360px] md:h-[460px]">
           <img src={slides[slideAtual]} alt="" className="h-full w-full object-cover" />
 
           <button type="button" aria-label="Imagem anterior" onClick={anterior} className={`${botaoSeta} left-3`}>
